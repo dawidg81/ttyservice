@@ -8,9 +8,9 @@
 void shell(void) {
     char input[MAX_INPUT];
 
-    printf("Hello, Guest! This is a terminal.\nIt works like a teletypewriter"
-            "(\"tty.\") - You type and receive text.\nType \"help\" and press"
-            "<Enter> to get started.");
+    printf("\x1b[1;33mHello, Guest! This is a terminal.\nIt works like a"
+            "teletypewriter (\"tty.\") - You type and receive text.\nType"
+            "\"help\" and press <Enter> to get started.\n\x1b[0;0m");
 
     while (1) {
         char *args[MAX_ARGS];
