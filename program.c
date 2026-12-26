@@ -1,0 +1,56 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_INPUT 1024
+#define MAX_ARGS 64
+
+void shell(void) {
+    char input[MAX_INPUT];
+
+    printf("Hello, Guest! This is a terminal.\nIt works like a teletypewriter"
+            "(\"tty.\") - You type and receive text.\nType \"help\" and press"
+            "<Enter> to get started.");
+
+    while (1) {
+        char *args[MAX_ARGS];
+        int argc = 0;
+
+        printf("> ");
+        fflush(stdout);
+
+        if (fgets(input, sizeof(input), stdin) == NULL) break;
+
+        input[strcspn(input, "\n")] = '\0';
+        char *token = strtok(input, " \t");
+
+        while (token != NULL && argc < MAX_ARGS - 1) {
+            args[argc++] = token;
+            token = strtok(NULL, " \t");
+        }
+
+        args[argc] = NULL;
+
+        if (argc == 0) {
+            continue;
+        }
+
+        char *cmd = args[0];
+
+        if (strcmp(cmd, "help") == 0) {
+            printf("This is help.\n");
+        }
+        else if (strcmp(cmd, "exit") == 0) {
+            printf("Goodbye!\n");
+            break;
+        }
+        else {
+            printf("Unknown command: %s\n", cmd);
+        }
+    }
+}
+
+int main(void) {
+    shell();
+    return 0;
+}
