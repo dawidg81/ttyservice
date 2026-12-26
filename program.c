@@ -10,7 +10,8 @@ void shell(void) {
 
     printf("\x1b[93mHello, Guest! \x1b[33mThis is a terminal.\nIt works like a "
             "teletypewriter (\"tty.\") - You type and receive text.\nType "
-            "\x1b[3;34m\"help\"\x1b[23;33m and press <Enter> to get started.\n\x1b[0m");
+            "\x1b[3;94m\"help\"\x1b[23;33m and press"
+            "\x1b[3;94m<Enter>\x1b[23;33m to get started.\n\x1b[0m");
 
     while (1) {
         char *args[MAX_ARGS];
@@ -45,7 +46,7 @@ void shell(void) {
             break;
         }
         else {
-            printf("Unknown command: %s\n", cmd);
+            printf("\x1b[91mUnknown command!\x1b[0m Commands are case-sensitive\n", cmd);
         }
     }
 }
