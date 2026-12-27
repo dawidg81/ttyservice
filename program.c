@@ -29,7 +29,7 @@ The classic ones support 16 colors: 8 dim and 8 bright. The modern ones support\
 \x1b[0m\x1b[35mMagenta \x1b[95mBright Magenta\n\
 \x1b[0m\x1b[36mCyan \x1b[96mBright Cyan\n\
 \x1b[0m\x1b[37mWhite \x1b[97mBright White\n\
-\x1b[0m
+\x1b[0m\n\
 "
   }
 
