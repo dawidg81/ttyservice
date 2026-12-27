@@ -7,6 +7,12 @@
 
 typedef struct {const char* name; const char* content;} help_document;
 
+/*
+void pager(help_document doc);
+TODO: implement
+An user-friendly pager tool to display the hardcoded documents.
+*/
+
 help_document help_documents[] = {
   {
     "terminal",
