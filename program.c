@@ -47,7 +47,7 @@ void shell(void) {
             break;
         }
         else {
-            printf("\x1b[91mUnknown command!\x1b[0m Commands are case-sensitive\n", cmd);
+            printf("\x1b[91mUnknown command!\x1b[0m See help\n", cmd);
         }
     }
 }
