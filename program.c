@@ -5,6 +5,8 @@
 #define MAX_INPUT 1024
 #define MAX_ARGS 64
 
+typedef struct {const char* name; const char* content} help_document;
+
 void shell(void) {
     char input[MAX_INPUT];
 
