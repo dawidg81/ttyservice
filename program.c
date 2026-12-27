@@ -39,7 +39,8 @@ void shell(void) {
         char *cmd = args[0];
 
         if (strcmp(cmd, "help") == 0) {
-            printf("This is help.\n");
+            printf("Type:\nhelp terminal - for information on terminal\n"
+                    "help commands - information for available commands\n");
         }
         else if (strcmp(cmd, "exit") == 0) {
             printf("Goodbye!\n");
