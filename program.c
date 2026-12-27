@@ -7,6 +7,28 @@
 
 typedef struct {const char* name; const char* content} help_document;
 
+help_document help_documents[] = {
+  {
+    "terminal",
+"\
+ = About The Terminal =\n\
+A terminal is a program/device that displays text in cells.\n\
+The classic ones support 16 colors: 8 dim and 8 bright. The modern ones support\n\
+256 colors. A standard terminal is 80 cells wide and 24 cells high.\n\
+\x1b[30;47mBlack \x1b[90mBright Black\n\
+\x1b[0m\x1b[31mRed \x1b[91mBright Red\n\
+\x1b[0m\x1b[32mGreen \x1b[92mBright Green\n\
+\x1b[0m\x1b[33mYellow \x1b[93mBright Yellow\n\
+\x1b[0m\x1b[34mBlue \x1b[94mBright Blue\n\
+\x1b[0m\x1b[35mMagenta \x1b[95mBright Magenta\n\
+\x1b[0m\x1b[36mCyan \x1b[96mBright Cyan\n\
+\x1b[0m\x1b[37mWhite \x1b[97mBright White\n\
+\x1b[0m
+"
+  }
+
+};
+
 void shell(void) {
     char input[MAX_INPUT];
 
