@@ -17,7 +17,7 @@ void shell(void) {
         char *args[MAX_ARGS];
         int argc = 0;
 
-        printf("> ");
+        printf("\x1b[96m> \x1b[0m");
         fflush(stdout);
 
         if (fgets(input, sizeof(input), stdin) == NULL) break;
