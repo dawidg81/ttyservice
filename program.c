@@ -33,59 +33,46 @@ The classic ones support 16 colors: 8 dim and 8 bright. The modern ones support\
 An user-friendly pager tool to display the hardcoded documents.
 */
 
-#define PAGER_MAX_LINES 23
+#define PAGER_VIEW_LINES 23
 #define PAGER_MAX_TOTAL 256
+#define KEY_ESC 27
 
 int pager(help_document doc) {
-    /* Display lines
-     * Lines count starting at 0.
-     * Show max 23 lines of the documents. 
-     * The 24th line is used for guide text. */
-    int current_line = 0; /* Line shown at the beginning, the first line */
-    char* guide_text =
-"\
-Press <UP> and <DOWN> arrow keys to scroll, <Q> to exit\
-";
+    const char *guide_text = "Press <UP> and <DOWN> arrow keys to scroll, <Q> to exit";
 
-    /* FIXME: `strtok()` destroys `doc`! */
-    /* char *line = strtok(doc, "\n"); */
+    const char *start[PAGER_MAX_TOTAL];
+    size_t len[PAGER_MAX_TOTAL];
+    int total = 0;
+    const char *p = doc.content;
 
-    /*
-    char* lines[] = splitted document into lines by newline
-    char * strchr( const char * str, int z );
-    */
-
-    const char* lines[PAGER_MAX_TOTAL];
-
-    int count = 0;
-    const char* p = doc.content;
-    while(count < PAGER_MAX_LINES) {
-        lines[count++] = p;
-        const char* nl = strchr(p, '\n');
+    while (total < PAGER_MAX_TOTAL) {
+        const char *nl = strchr(p, '\n');
+        start[total] = p;
+        len[total] = nl ? (size_t)(nl - p) : strlen(p);
+        total++;
         if (nl == NULL) break;
         p = nl + 1;
     }
 
-    int total = count;
     int top = 0;
-
     for (;;) {
         printf("\x1b[2J\x1b[H");
-        for (int i=top; i < top + PAGER_MAX_LINES && i < total; i++)
-            printf("%s\n", lines[i]);
+        for (int i = top; i < top + PAGER_VIEW_LINES && i < total; i++)
+            printf("%.*s\n", (int)len[i], start[i]);
 
         printf("\x1b[7m %s \x1b[0m", guide_text);
         fflush(stdout);
 
         int c = getchar();
-        if (c == 'q') break;
-        if (c == 27 && getchar() == '[') {
+        if (c == 'q' || c == 'Q') break;
+        if (c == KEY_ESC && getchar() == '[') {
             c = getchar();
             if (c == 'A' && top > 0) top--;
-            if (c == 'B' && top + VIEW_LINES < total) top++;
+            if (c == 'B' && top + PAGER_VIEW_LINES < total) top++;
         }
     }
 
+    printf("\x1b[2J\x1b[H");
     return 0;
 }
 
