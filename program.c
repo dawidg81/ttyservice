@@ -42,7 +42,7 @@ void pager(help_document doc) {
     char* guide_text = "Press <UP> and <DOWN> arrow keys to scroll";
 
     /* FIXME: `strtok()` destroys `doc`! */
-    char *line = strtok(doc, "\n");
+    /* char *line = strtok(doc, "\n"); */
 
     for (int i=0; i<MAX_LINES; ++i) {
         while (line != NULL) {
