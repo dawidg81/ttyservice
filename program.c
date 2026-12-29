@@ -41,11 +41,6 @@ void pager(help_document doc) {
     const MAX_LINES = 23;
     char* guide_text = "Use <UP> and <DOWN> arrow keys to scroll";
 
-    /* doc[strcspn(doc, "\n")] = '\0';
-     * Split document lines into separate C strings and put in an
-     * array of strings?
-     */
-
     /* FIXME: `strtok()` destroys `doc`! */
     char *line = strtok(doc, "\n");
 
