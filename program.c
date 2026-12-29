@@ -32,22 +32,59 @@ The classic ones support 16 colors: 8 dim and 8 bright. The modern ones support\
 /* TODO: implement pager.
 An user-friendly pager tool to display the hardcoded documents.
 */
+
+#define PAGER_MAX_LINES 23
+#define PAGER_MAX_TOTAL 256
+
 int pager(help_document doc) {
     /* Display lines
      * Lines count starting at 0.
      * Show max 23 lines of the documents. 
      * The 24th line is used for guide text. */
     int current_line = 0; /* Line shown at the beginning, the first line */
-    const MAX_LINES = 23;
-    char* guide_text[] = "Press <UP> and <DOWN> arrow keys to scroll";
+    char* guide_text =
+"\
+Press <UP> and <DOWN> arrow keys to scroll, <Q> to exit\
+";
 
     /* FIXME: `strtok()` destroys `doc`! */
     /* char *line = strtok(doc, "\n"); */
 
     /*
     char* lines[] = splitted document into lines by newline
-    strtok() properly
+    char * strchr( const char * str, int z );
     */
+
+    const char* lines[PAGER_MAX_TOTAL];
+
+    int count = 0;
+    const char* p = doc.content;
+    while(count < PAGER_MAX_LINES) {
+        lines[count++] = p;
+        const char* nl = strchr(p, '\n');
+        if (nl == NULL) break;
+        p = nl + 1;
+    }
+
+    int total = count;
+    int top = 0;
+
+    for (;;) {
+        printf("\x1b[2J\x1b[H");
+        for (int i=top; i < top + PAGER_MAX_LINES && i < total; i++)
+            printf("%s\n", lines[i]);
+
+        printf("\x1b[7m %s \x1b[0m", guide_text);
+        fflush(stdout);
+
+        int c = getchar();
+        if (c == 'q') break;
+        if (c == 27 && getchar() == '[') {
+            c = getchar();
+            if (c == 'A' && top > 0) top--;
+            if (c == 'B' && top + VIEW_LINES < total) top++;
+        }
+    }
 
     return 0;
 }
