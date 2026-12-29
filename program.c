@@ -125,6 +125,7 @@ void shell(void) {
         if (strcmp(cmd, "help") == 0) {
             printf("Type:\nhelp terminal - for information on terminal\n"
                     "help commands - information for available commands\n");
+            if (strcmp(args[1], "terminal") == 0) pager(help_documents[0]);
         }
         else if (strcmp(cmd, "exit") == 0) {
             printf("Goodbye!\n");
