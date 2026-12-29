@@ -5,7 +5,7 @@
 #define MAX_INPUT 1024
 #define MAX_ARGS 64
 
-typedef struct {const char* name; const char* content;} help_document;
+typedef struct {const char* name; char* content;} help_document;
 
 help_document help_documents[] = {
   {
@@ -38,7 +38,7 @@ void pager(help_document doc) {
      * Show max 23 lines of the documents. 
      * The 24th line is used for guide text. */
     int current_line = 0; /* Line shown at the beginning, the first line */
-    const MAX_LINES = 23;
+    const int MAX_LINES = 23;
     char* guide_text = "Use <UP> and <DOWN> arrow keys to scroll";
 
     /* doc[strcspn(doc, "\n")] = '\0';
@@ -46,8 +46,8 @@ void pager(help_document doc) {
      * array of strings?
      */
 
-    /* FIXME: `strtok()` destroys `doc`! */
-    char *line = strtok(doc, "\n");
+    char* p = doc.content;
+
 
     for (int i=0; i<MAX_LINES; ++i) {
         while (line != NULL) {
@@ -93,6 +93,7 @@ void shell(void) {
         if (strcmp(cmd, "help") == 0) {
             printf("Type:\nhelp terminal - for information on terminal\n"
                     "help commands - information for available commands\n");
+            if (strcmp(args[1], "terminal") == 0) pager(help_documents[0]);
         }
         else if (strcmp(cmd, "exit") == 0) {
             printf("Goodbye!\n");
