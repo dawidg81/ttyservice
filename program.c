@@ -39,7 +39,7 @@ void pager(help_document doc) {
      * The 24th line is used for guide text. */
     int current_line = 0; /* Line shown at the beginning, the first line */
     const MAX_LINES = 23;
-    char* guide_text = "Use <UP> and <DOWN> arrow keys to scroll";
+    char* guide_text = "Press <UP> and <DOWN> arrow keys to scroll";
 
     /* FIXME: `strtok()` destroys `doc`! */
     char *line = strtok(doc, "\n");
