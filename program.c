@@ -32,6 +32,7 @@ The classic ones support 16 colors: 8 dim and 8 bright. The modern ones support\
 /* TODO: implement pager.
 An user-friendly pager tool to display the hardcoded documents.
 */
+<<<<<<< HEAD
 void pager(help_document doc) {
     /* Display lines
      * Lines count starting at 0.
@@ -41,20 +42,7 @@ void pager(help_document doc) {
     const int MAX_LINES = 23;
     char* guide_text = "Use <UP> and <DOWN> arrow keys to scroll";
 
-    /* doc[strcspn(doc, "\n")] = '\0';
-     * Split document lines into separate C strings and put in an
-     * array of strings?
-     */
-
     char* p = doc.content;
-
-
-    for (int i=0; i<MAX_LINES; ++i) {
-        while (line != NULL) {
-            printf("%s\n", line);
-            line = strtok(NULL, "\n");
-        }
-    }
 }
 
 void shell(void) {
