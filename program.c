@@ -42,6 +42,9 @@ void pager(help_document doc) {
     char* guide_text = "Use <UP> and <DOWN> arrow keys to scroll";
 
     char* p = doc.content;
+    /* strchr()
+    Pointer to last newline appearance */
+    char* lastn = strchr(p, '\n');
 }
 
 void shell(void) {

@@ -1,3 +1,10 @@
 *** A small C CLI program ***
 
 Currently in progress: PAGER
+
+Pager:
+Get the address of content of the hard-coded help document.
+Get lines by splitting the string by newlines `\n`. `strchr()`?
+Determine how much lines to show. Hard-coded = 23
+Get beginning line. Initially = 0
+Show first N lines to show from beginning line to MAX line. 0-23, 1-24, 2-25, ...
