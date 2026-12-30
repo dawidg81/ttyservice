@@ -32,7 +32,6 @@ The classic ones support 16 colors: 8 dim and 8 bright. The modern ones support\
 /* TODO: implement pager.
 An user-friendly pager tool to display the hardcoded documents.
 */
-<<<<<<< HEAD
 void pager(help_document doc) {
     /* Display lines
      * Lines count starting at 0.
