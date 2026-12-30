@@ -43,8 +43,15 @@ void pager(help_document doc) {
 
     char* p = doc.content;
     /* strchr()
-    Pointer to last newline appearance */
-    char* lastn = strchr(p, '\n');
+    Pointer to first newline appearance
+    in doc.content */
+    char* newline = strchr(p, '\n');
+
+    /* While strchr doesn't return NULL write lastn to l */
+    while (newline != NULL) {
+        char* l = newline;
+        newline = strchr(p+1, '\n');
+    }
 }
 
 void shell(void) {
