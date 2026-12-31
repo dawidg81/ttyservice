@@ -48,7 +48,6 @@ void pager(help_document doc) {
     char* lstart = p;
     char* lend = strchr(p, '\n');
 
-    /* While strchr doesn't return NULL write lastn to l */
     while (lend != NULL) {
         char* l = lstart;
         lend = strchr(lend+1, '\n');
