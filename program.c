@@ -53,6 +53,7 @@ void pager(help_document doc) {
         char* l = lstart;
         lend = strchr(lend+1, '\n');
         if (lend != NULL) lstart = lend+1;
+        printf("%.*s", lend - lstart, lstart);
     }
 }
 
