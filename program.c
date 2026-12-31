@@ -11,7 +11,7 @@ help_document help_documents[] = {
   {
     "terminal",
 "\
- = About The Terminal =\n\
+ = About The Terminal =\n\n\
 A terminal is a program/device that displays text in cells.\n\
 The classic ones support 16 colors: 8 dim and 8 bright. The modern ones support\n\
 256 colors. A standard terminal is 80 cells wide and 24 cells high.\n\
@@ -23,7 +23,7 @@ The classic ones support 16 colors: 8 dim and 8 bright. The modern ones support\
 \x1b[0m\x1b[35mMagenta \x1b[95mBright Magenta\n\
 \x1b[0m\x1b[36mCyan \x1b[96mBright Cyan\n\
 \x1b[0m\x1b[37mWhite \x1b[97mBright White\n\
-\x1b[0m\n\
+\x1b[0m\
 "
   }
 
@@ -49,7 +49,7 @@ void pager(help_document doc) {
     char* lend = strchr(p, '\n');
 
     while (lend != NULL) {
-        printf("%.*s", lend - lstart, lstart);
+        printf("%.*s", lend - lstart + 1, lstart);
         if (lend != NULL) lstart = lend+1;
         else { printf("%.*s", lend - strlen(doc.content), lstart); } /*FIXME*/
         /* char* l = lstart; */
@@ -93,7 +93,8 @@ void shell(void) {
         if (strcmp(cmd, "help") == 0) {
             printf("Type:\nhelp terminal - for information on terminal\n"
                     "help commands - information for available commands\n");
-            if (strcmp(args[1], "terminal") == 0) pager(help_documents[0]);
+            if (args[1] != NULL) if (strcmp(args[1], "terminal") == 0)
+                pager(help_documents[0]);
         }
         else if (strcmp(cmd, "exit") == 0) {
             printf("Goodbye!\n");
