@@ -49,10 +49,10 @@ void pager(help_document doc) {
     char* lend = strchr(p, '\n');
 
     while (lend != NULL) {
-        char* l = lstart;
+        printf("%.*s", lend - lstart, lstart);
+        /* char* l = lstart; */
         lend = strchr(lend+1, '\n');
         if (lend != NULL) lstart = lend+1;
-        printf("%.*s", lend - lstart, lstart);
     }
 }
 
