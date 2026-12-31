@@ -52,6 +52,7 @@ void pager(help_document doc) {
     while (lend != NULL) {
         char* l = lstart;
         lend = strchr(lend+1, '\n');
+        lstart = lend+1;
     }
 }
 
