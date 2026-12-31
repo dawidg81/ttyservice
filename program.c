@@ -50,9 +50,10 @@ void pager(help_document doc) {
 
     while (lend != NULL) {
         printf("%.*s", lend - lstart, lstart);
+        if (lend != NULL) lstart = lend+1;
+        else { printf("%.*s", lend - strlen(doc.content), lstart); } /*FIXME*/
         /* char* l = lstart; */
         lend = strchr(lend+1, '\n');
-        if (lend != NULL) lstart = lend+1;
     }
 }
 
