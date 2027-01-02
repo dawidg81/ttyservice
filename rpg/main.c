@@ -1,5 +1,9 @@
 #include <stdio.h>
 
+enum Role {
+  human
+};
+
 int main() {
   char name[16];
   printf("Who are you? ");
